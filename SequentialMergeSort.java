@@ -26,7 +26,7 @@ private void mergeSort(int[] array, int left, int right) {
 
 }
 
-private void merge(int[] array, int left, int middle, int right) {
+public static void merge(int[] array, int left, int middle, int right) {
 
     int[] temp = new int[right - left + 1];
 
