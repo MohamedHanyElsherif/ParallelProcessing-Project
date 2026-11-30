@@ -1,6 +1,3 @@
-
 public interface SortAlgorithm {
-
-    void sort(int[] array);
-
+    void Sort(int[] Array);
 }

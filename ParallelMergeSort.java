@@ -1,62 +1,76 @@
-import java.util.Arrays;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.RecursiveAction;
 
 public class ParallelMergeSort implements SortAlgorithm {
-    private final int threshold;
+    private final int Threshold;
+    private final int Parallelism;
 
-    public ParallelMergeSort(int threshold) {
-        if (threshold <= 0) {
-            throw new IllegalArgumentException("Threshold must be positive");
+    public ParallelMergeSort(int Threshold) {
+        this(Threshold, Runtime.getRuntime().availableProcessors());
+    }
+
+    public ParallelMergeSort(int Threshold, int Parallelism) {
+        if (Threshold < 1) {
+            throw new IllegalArgumentException("Threshold must be greater than zero.");
         }
-        this.threshold = threshold;
+        if (Parallelism < 1) {
+            throw new IllegalArgumentException("Parallelism must be greater than zero.");
+        }
+        this.Threshold = Threshold;
+        this.Parallelism = Parallelism;
+    }
+
+    public int GetThreshold() {
+        return Threshold;
+    }
+
+    public int GetParallelism() {
+        return Parallelism;
     }
 
     @Override
-    public void sort(int[] array) {
-        if (array == null || array.length <= 1) {
+    public void Sort(int[] Array) {
+        if (Array == null || Array.length < 2) {
             return;
         }
 
-        ForkJoinPool pool = new ForkJoinPool();
+        ForkJoinPool Pool = new ForkJoinPool(Parallelism);
         try {
-            pool.invoke(new MergeSortTask(array, 0, array.length - 1, threshold));
+            Pool.invoke(new MergeSortTask(Array, 0, Array.length - 1, Threshold));
         } finally {
-            pool.shutdown();
+            Pool.shutdown();
         }
     }
 
     private static class MergeSortTask extends RecursiveAction {
-        private final int[] array;
-        private final int left;
-        private final int right;
-        private final int threshold;
+        private final int[] Array;
+        private final int Left;
+        private final int Right;
+        private final int Threshold;
 
-        public MergeSortTask(int[] array, int left, int right, int threshold) {
-            this.array = array;
-            this.left = left;
-            this.right = right;
-            this.threshold = threshold;
+        private MergeSortTask(int[] Array, int Left, int Right, int Threshold) {
+            this.Array = Array;
+            this.Left = Left;
+            this.Right = Right;
+            this.Threshold = Threshold;
         }
 
         @Override
         protected void compute() {
-            if (right - left + 1 <= threshold) {
-                int[] temp = Arrays.copyOfRange(array, left, right + 1);
-                new SequentialMergeSort().sort(temp);
-                System.arraycopy(temp, 0, array, left, temp.length);
+            if (Right - Left + 1 <= Threshold) {
+                SequentialMergeSort.SortRange(Array, Left, Right);
                 return;
             }
 
-            int middle = left + (right - left) / 2;
-            MergeSortTask leftTask = new MergeSortTask(array, left, middle, threshold);
-            MergeSortTask rightTask = new MergeSortTask(array, middle + 1, right, threshold);
+            int Middle = Left + (Right - Left) / 2;
+            MergeSortTask LeftTask = new MergeSortTask(Array, Left, Middle, Threshold);
+            MergeSortTask RightTask = new MergeSortTask(Array, Middle + 1, Right, Threshold);
 
-            leftTask.fork();
-            rightTask.compute();
-            leftTask.join();
+            LeftTask.fork();
+            RightTask.compute();
+            LeftTask.join();
 
-            SequentialMergeSort.merge(array, left, middle, right);
+            SequentialMergeSort.Merge(Array, Left, Middle, Right);
         }
     }
 }
