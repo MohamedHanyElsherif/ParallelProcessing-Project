@@ -6,6 +6,7 @@ import java.util.Random;
 
 public class MergeSortBonusApp extends JFrame {
     private final JTextField InputField;
+    private final JSpinner ArraySizeSpinner;
     private final JTextArea ResultArea;
     private final JComboBox<String> AlgorithmChoice;
     private final JSpinner ThresholdSpinner;
@@ -35,9 +36,14 @@ public class MergeSortBonusApp extends JFrame {
         InputField = new JTextField("70, 38, 78, 39, 70, 10, 73, 79, 68, 22");
         InputPanel.add(InputField, BorderLayout.CENTER);
 
-        JButton GenerateButton = new JButton("Generate Random Numbers");
+        JPanel RandomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+        ArraySizeSpinner = new JSpinner(new SpinnerNumberModel(10, 1, 10000, 1));
+        JButton GenerateButton = new JButton("Generate Random Array");
         GenerateButton.addActionListener(Event -> GenerateNumbers());
-        InputPanel.add(GenerateButton, BorderLayout.EAST);
+        RandomPanel.add(new JLabel("Number of Elements:"));
+        RandomPanel.add(ArraySizeSpinner);
+        RandomPanel.add(GenerateButton);
+        InputPanel.add(RandomPanel, BorderLayout.EAST);
         CenterPanel.add(InputPanel);
 
         JPanel OptionsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
