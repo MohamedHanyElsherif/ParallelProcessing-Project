@@ -1,68 +1,53 @@
-
 public class SequentialMergeSort implements SortAlgorithm {
 
     @Override
-    public void sort(int[] array) {
+    public void Sort(int[] Array) {
+        if (Array == null || Array.length < 2) {
+            return;
+        }
+        SortRange(Array, 0, Array.length - 1);
+    }
 
-        if (array == null || array.length <= 1) {
+    public static void SortRange(int[] Array, int Left, int Right) {
+        if (Array == null || Left >= Right) {
+            return;
+        }
+        MergeSort(Array, Left, Right);
+    }
+
+    private static void MergeSort(int[] Array, int Left, int Right) {
+        if (Left >= Right) {
             return;
         }
 
-        mergeSort(array, 0, array.length - 1);
+        int Middle = Left + (Right - Left) / 2;
+        MergeSort(Array, Left, Middle);
+        MergeSort(Array, Middle + 1, Right);
+        Merge(Array, Left, Middle, Right);
     }
 
-private void mergeSort(int[] array, int left, int right) {
+    public static void Merge(int[] Array, int Left, int Middle, int Right) {
+        int[] Temporary = new int[Right - Left + 1];
+        int LeftIndex = Left;
+        int RightIndex = Middle + 1;
+        int TargetIndex = 0;
 
-    if (left >= right) {
-        return;
-    }
-
-    int middle = left + (right - left) / 2;
-
-    mergeSort(array, left, middle);
-
-    mergeSort(array, middle + 1, right);
-     merge(array, left, middle, right);
-
-}
-
-public static void merge(int[] array, int left, int middle, int right) {
-
-    int[] temp = new int[right - left + 1];
-
-    int i = left;
-    int j = middle + 1;
-    int k = 0;
-
-    while (i <= middle && j <= right) {
-
-        if (array[i] <= array[j]) {
-            temp[k] = array[i];
-            i++;
-        } else {
-            temp[k] = array[j];
-            j++;
+        while (LeftIndex <= Middle && RightIndex <= Right) {
+            if (Array[LeftIndex] <= Array[RightIndex]) {
+                Temporary[TargetIndex++] = Array[LeftIndex++];
+            } else {
+                Temporary[TargetIndex++] = Array[RightIndex++];
+            }
         }
 
-        k++;
+        while (LeftIndex <= Middle) {
+            Temporary[TargetIndex++] = Array[LeftIndex++];
+        }
+
+        while (RightIndex <= Right) {
+            Temporary[TargetIndex++] = Array[RightIndex++];
+        }
+
+        System.arraycopy(Temporary, 0, Array, Left, Temporary.length);
     }
-
-    while (i <= middle) {
-        temp[k] = array[i];
-        i++;
-        k++;
-    }
-
-    while (j <= right) {
-        temp[k] = array[j];
-        j++;
-        k++;
-    }
-
-    for (int x = 0; x < temp.length; x++) {
-        array[left + x] = temp[x];
-    }
-}
-
-
 }
