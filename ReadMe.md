@@ -7,6 +7,10 @@ A Java project that implements Sequential Merge Sort and Parallel Merge Sort usi
 - JDK 8 or later
 - No external libraries
 
+## Source Code
+
+All implementation source code is stored as individual `.java` files in the project root. The uploaded ZIP archives were redundant snapshots of older project versions and have been removed. Compiled `.class` files are not required because Java can generate them from the source files during compilation.
+
 ## Project Files
 
 | File | Purpose |
