@@ -98,7 +98,9 @@ public class MergeSortBonusApp extends JFrame {
         Random Generator = new Random();
         StringBuilder Numbers = new StringBuilder();
 
-        for (int Index = 0; Index < 10; Index++) {
+        int ArraySize = (Integer) ArraySizeSpinner.getValue();
+
+        for (int Index = 0; Index < ArraySize; Index++) {
             if (Index > 0) {
                 Numbers.append(", ");
             }
