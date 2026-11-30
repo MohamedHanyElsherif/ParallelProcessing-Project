@@ -65,6 +65,25 @@ public class SortBenchmark {
         return TotalNanos / (double) MeasuredRuns / 1_000_000.0;
     }
 
+    public static double MeasureTime(SortAlgorithm Algorithm, int[] Original) {
+        return Measure(Algorithm, Original);
+    }
+
+    public static double MeasureJavaSort(int[] Original) {
+        int[] Copy = Original.clone();
+        long Start = System.nanoTime();
+        Arrays.sort(Copy);
+        return (System.nanoTime() - Start) / 1_000_000.0;
+    }
+
+    public static int[] GenerateRandomArray(int Size) {
+        return GenerateArray(Size, "Random");
+    }
+
+    public static int[] GenerateReverseArray(int Size) {
+        return GenerateArray(Size, "Reverse Sorted");
+    }
+
     private static int[] GenerateArray(int Size, String Pattern) {
         int[] Array = new int[Size];
 

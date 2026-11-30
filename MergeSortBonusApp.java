@@ -252,7 +252,7 @@ public class MergeSortBonusApp extends JFrame {
         }
 
         @Override
-        public void sort(int[] array) {
+        public void Sort(int[] array) {
             comparisonCount = 0;
             mergeCount = 0;
             if (array == null || array.length <= 1) {
@@ -712,8 +712,8 @@ public class MergeSortBonusApp extends JFrame {
         SortAlgorithm seqSorter = new SequentialMergeSort();
         SortAlgorithm parSorter = new ParallelMergeSort((Integer) thresholdSpinner.getValue());
 
-        seqSorter.sort(seqCopy);
-        parSorter.sort(parCopy);
+        seqSorter.Sort(seqCopy);
+        parSorter.Sort(parCopy);
         Arrays.sort(expected);
 
         boolean seqOk = Arrays.equals(seqCopy, expected);
@@ -1003,11 +1003,11 @@ public class MergeSortBonusApp extends JFrame {
             int[] base = generateLargePattern(size, pattern);
 
             int[] copyMetrics = base.clone();
-            counterSort.sort(copyMetrics);
+            counterSort.Sort(copyMetrics);
 
-            double seqTime = SortBenchmark.measureTime(seqSorter, base);
-            double parTime = SortBenchmark.measureTime(parSorter, base);
-            double javaTime = SortBenchmark.measureJavaSort(base);
+            double seqTime = SortBenchmark.MeasureTime(seqSorter, base);
+            double parTime = SortBenchmark.MeasureTime(parSorter, base);
+            double javaTime = SortBenchmark.MeasureJavaSort(base);
 
             patternMetricsTableModel.addRow(new Object[] {
                     pattern,
@@ -1022,10 +1022,10 @@ public class MergeSortBonusApp extends JFrame {
 
     private int[] generateLargePattern(int size, String pattern) {
         if ("Random".equals(pattern)) {
-            return SortBenchmark.generateRandomArray(size);
+            return SortBenchmark.GenerateRandomArray(size);
         }
         if ("Reverse Sorted".equals(pattern)) {
-            return SortBenchmark.generateReverseArray(size);
+            return SortBenchmark.GenerateReverseArray(size);
         }
         int[] arr = new int[size];
         Random rng = new Random(123);
@@ -1074,15 +1074,15 @@ public class MergeSortBonusApp extends JFrame {
 
                 for (int size : sizes) {
                     int[][] datasets = {
-                            SortBenchmark.generateRandomArray(size),
-                            SortBenchmark.generateReverseArray(size)
+                            SortBenchmark.GenerateRandomArray(size),
+                            SortBenchmark.GenerateReverseArray(size)
                     };
                     String[] names = { "Random", "Reverse Sorted" };
 
                     for (int i = 0; i < datasets.length; i++) {
-                        double seqMs = SortBenchmark.measureTime(sequential, datasets[i]);
-                        double parMs = SortBenchmark.measureTime(parallel, datasets[i]);
-                        double javaMs = SortBenchmark.measureJavaSort(datasets[i]);
+                        double seqMs = SortBenchmark.MeasureTime(sequential, datasets[i]);
+                        double parMs = SortBenchmark.MeasureTime(parallel, datasets[i]);
+                        double javaMs = SortBenchmark.MeasureJavaSort(datasets[i]);
                         double speedup = parMs > 0 ? (seqMs / parMs) : 0.0;
 
                         publish(new Object[] {
@@ -1154,7 +1154,7 @@ public class MergeSortBonusApp extends JFrame {
                         { 8, 2, 6, 1 },
                         { 3, 1, 3, 2, 1 },
                         { -5, 3, -1, 0 },
-                        SortBenchmark.generateRandomArray(5000)
+                        SortBenchmark.GenerateRandomArray(5000)
                 };
                 String[] caseNames = {
                         "Empty Array", "Single Element", "Already Sorted", "Reverse Sorted",
@@ -1168,7 +1168,7 @@ public class MergeSortBonusApp extends JFrame {
                         int[] actual = edgeCases[c].clone();
                         int[] expected = edgeCases[c].clone();
                         Arrays.sort(expected);
-                        algorithms[a].sort(actual);
+                        algorithms[a].Sort(actual);
                         boolean ok = Arrays.equals(actual, expected);
                         if (ok) {
                             passed++;
