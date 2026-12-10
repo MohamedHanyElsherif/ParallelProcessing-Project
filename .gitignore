@@ -1,6 +1,9 @@
 # Java compiled output
 *.class
 
+# Archive files
+*.zip
+
 # IDE files
 .idea/
 *.iml
