@@ -1,6 +1,6 @@
 # Parallel Processing Project
 
-A Java project implementing Sequential Merge Sort and Parallel Merge Sort using the Fork/Join framework.
+A Java project that implements Sequential Merge Sort and Parallel Merge Sort using the Fork/Join framework.
 
 ## Requirements
 
@@ -11,16 +11,14 @@ A Java project implementing Sequential Merge Sort and Parallel Merge Sort using 
 
 | File | Purpose |
 | --- | --- |
-| `Main.java` | Interactive program for choosing a sorting algorithm |
-| `SortAlgorithm.java` | Common sorting interface |
-| `SequentialMergeSort.java` | Sequential Merge Sort implementation |
-| `ParallelMergeSort.java` | Parallel Merge Sort using Fork/Join |
+| `Main.java` | Interactive sequential sorting program |
+| `SortAlgorithm.java` | Shared sorting interface |
+| `SequentialMergeSort.java` | Sequential implementation and shared merge helper |
+| `ParallelMergeSort.java` | Fork/Join parallel implementation |
 | `TestValidation.java` | Correctness tests |
-| `SortBenchmark.java` | Performance benchmark |
+| `SortBenchmark.java` | Benchmarking utilities |
 | `BenchmarkMain.java` | Benchmark entry point |
 | `Docs/` | Project documentation |
-
-All source files are maintained separately as `.java` files. ZIP archives and compiled `.class` files are not needed in the repository.
 
 ## Compile
 
@@ -30,13 +28,13 @@ Run from the project root:
 javac *.java
 ```
 
-## Run the Program
+## Run the Interactive Program
 
 ```bash
 java Main
 ```
 
-Choose Sequential Merge Sort or Parallel Merge Sort. The parallel option asks for a threshold.
+Enter the number of elements, then enter the values to sort.
 
 ## Run Validation
 
@@ -44,20 +42,18 @@ Choose Sequential Merge Sort or Parallel Merge Sort. The parallel option asks fo
 java TestValidation
 ```
 
-The validation program checks empty arrays, one-element arrays, sorted arrays, reverse-sorted arrays, random values, duplicates, negative values, integer boundary values, and a larger random array. Results are checked against Java's `Arrays.sort()`.
+The validation program tests the sequential and parallel implementations against Java's `Arrays.sort()`.
 
-## Run the Benchmark
+## Run Benchmarks
 
 ```bash
 java BenchmarkMain
 ```
 
-The benchmark compares Sequential Merge Sort, Parallel Merge Sort, and Java's `Arrays.sort()`. It uses random and reverse-sorted input arrays with sizes of 1,000, 10,000, and 100,000 elements. It performs two warm-up runs and five measured runs.
+The benchmark compares Sequential Merge Sort, Parallel Merge Sort, and Java's `Arrays.sort()`. It uses array sizes 1,000, 10,000, and 100,000, with random and reverse-sorted inputs. Each measurement includes two warm-up runs and five measured runs.
 
-The parallel benchmark currently uses a fixed threshold. Benchmark results depend on the computer and system load. Pool creation is included in the measured Parallel Merge Sort call.
+The parallel implementation uses a threshold of 1,000 in the benchmark entry point. Benchmark results depend on the computer, JDK, processor count, and system load.
 
-## Design Overview
+## Design
 
-Both sorting implementations follow the `SortAlgorithm` interface. Sequential Merge Sort divides the array recursively and merges the sorted halves. Parallel Merge Sort uses `RecursiveAction` tasks and a `ForkJoinPool`; small segments are handled sequentially according to the threshold.
-
-See `Docs/Contributing.md` for team integration guidance and `Docs/ParallelProcessingProjectDocumentation.pdf` for the project documentation.
+Both sorting implementations use the `SortAlgorithm` interface. Sequential Merge Sort divides the array recursively and merges the sorted halves. Parallel Merge Sort uses `RecursiveAction` tasks inside a `ForkJoinPool`. Small ranges are sorted sequentially when they reach the configured threshold.
