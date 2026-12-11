@@ -53,7 +53,7 @@ The visualization illustrates the divide-and-conquer split and merge process. It
 java TestValidation
 ```
 
-The validation program checks the sequential and parallel implementations against the result produced by Java's built-in `Arrays.sort()`.
+The validation program checks both implementations against Java's built-in `Arrays.sort()`. It includes null input, empty and single-element arrays, sorted and reverse-sorted arrays, duplicates, negative values, integer minimum/maximum boundaries, and a large random array.
 
 The test cases cover:
 
@@ -88,7 +88,7 @@ It evaluates the following array sizes:
 
 For each size, it tests random and reverse-sorted input patterns.
 
-The benchmark performs **2 warm-up iterations** and **5 measured runs** for each algorithm and input. Each run sorts a fresh copy of the original array, and the reported execution time is the average of the measured runs. The custom sorting implementations are checked for correctness before their performance is measured.
+The benchmark performs **2 warm-up iterations** and **5 measured runs** for each algorithm and input. It tests Random, Already Sorted, and Reverse Sorted inputs at 1,000, 10,000, 100,000, and 1,000,000 elements. It evaluates three Fork/Join thresholds (1,000, 10,000, and 50,000), compares against `Arrays.sort()` and `Arrays.parallelSort()`, validates each parallel result, and calculates speedup. Each measured run sorts a fresh copy of the original array. Results are printed and exported to `benchmark-results.csv`.
 
 ### Speedup
 
@@ -116,9 +116,11 @@ The project follows an object-oriented design using a shared `SortAlgorithm` int
 
 ## Understanding the Threshold
 
-The threshold is the partition size at which the parallel implementation stops creating smaller Fork/Join tasks and switches to sequential sorting for that partition.
+The threshold is the partition size at which the parallel implementation stops creating smaller Fork/Join tasks and completes that partition sequentially. The benchmark tests 1,000, 10,000, and 50,000. A low threshold can create many tasks and increase scheduling overhead. A high threshold reduces task creation but may leave fewer tasks available to occupy worker threads. The best value depends on input size and hardware; use the CSV results rather than assuming one threshold is always best.
 
-A low threshold can create more tasks and increase task-management overhead. A high threshold creates fewer tasks and may reduce the available parallelism. The effect of the threshold should be evaluated using benchmark results.
+## Benchmark Output
+
+After running `java BenchmarkMain`, open `benchmark-results.csv` in a spreadsheet application to inspect all measured combinations. The CSV includes input size, input pattern, threshold, sequential time, parallel time, Java baseline times, and speedup. Timings are machine- and runtime-dependent; rerun the benchmark on the presentation machine and use those results in the final report.
 
 ## Project Notes
 
