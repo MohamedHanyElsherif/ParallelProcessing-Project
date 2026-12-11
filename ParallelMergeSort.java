@@ -10,7 +10,7 @@ public class ParallelMergeSort implements SortAlgorithm{
          this.threshold=threshold;  
      }
      @Override
-     public void sort(int[]array){
+     public void Sort(int[]array){
          if(array == null || array.length <= 1){
              return;
          }
@@ -35,7 +35,7 @@ public class ParallelMergeSort implements SortAlgorithm{
              if(right-left+1 <= threshold){
                  int[]temp = Arrays.copyOfRange(array, left, right+1);
                  SequentialMergeSort sequential = new SequentialMergeSort();
-                 sequential.sort(temp);
+                 sequential.Sort(temp);
                  System.arraycopy(temp, 0, array, left, temp.length);
                  return;
              }

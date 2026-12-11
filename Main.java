@@ -22,7 +22,7 @@ public class Main {
         System.out.println("Before sorting:");
         System.out.println(Arrays.toString(numbers));
 
-        sorter.sort(numbers);
+        sorter.Sort(numbers);
 
         System.out.println("After sorting:");
         System.out.println(Arrays.toString(numbers));

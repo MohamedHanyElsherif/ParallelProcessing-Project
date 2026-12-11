@@ -2,7 +2,7 @@
 public class SequentialMergeSort implements SortAlgorithm {
 
     @Override
-    public void sort(int[] array) {
+    public void Sort(int[] array) {
 
         if (array == null || array.length <= 1) {
             return;

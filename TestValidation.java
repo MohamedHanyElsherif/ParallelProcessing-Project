@@ -6,34 +6,34 @@ public class TestValidation {
     public static void main(String[] args) {
 
         SortAlgorithm[] algorithms = {
-            new SequentialMergeSort(),
-            new ParallelMergeSort(4)
+                new SequentialMergeSort(),
+                new ParallelMergeSort(4)
         };
 
         String[] algorithmNames = {
-            "Sequential Merge Sort",
-            "Parallel Merge Sort"
+                "Sequential Merge Sort",
+                "Parallel Merge Sort"
         };
         int[][] testCases = {
-            {},
-            {5},
-            {1, 2, 3, 4, 5},
-            {5, 4, 3, 2, 1},
-            {8, 2, 6, 1},
-            {3, 1, 3, 2, 1},
-            {-5, 3, -1, 0},
-            generateRandomArray(1000)
+                {},
+                {5},
+                {1, 2, 3, 4, 5},
+                {5, 4, 3, 2, 1},
+                {8, 2, 6, 1},
+                {3, 1, 3, 2, 1},
+                {-5, 3, -1, 0},
+                generateRandomArray(1000)
         };
 
         String[] testNames = {
-            "Empty Array",
-            "Single Element",
-            "Already Sorted",
-            "Reverse Sorted",
-            "Random Numbers",
-            "Duplicate Numbers",
-            "Negative Numbers",
-            "Large Random Array"
+                "Empty Array",
+                "Single Element",
+                "Already Sorted",
+                "Reverse Sorted",
+                "Random Numbers",
+                "Duplicate Numbers",
+                "Negative Numbers",
+                "Large Random Array"
         };
         for (int a = 0; a < algorithms.length; a++) {
 
@@ -46,16 +46,16 @@ public class TestValidation {
                 int[] original = testCases[i].clone();
                 int[] expected = testCases[i].clone();
 
-    
+
                 Arrays.sort(expected);
 
-                algorithms[a].sort(original);
+                algorithms[a].Sort(original);
 
-                
+
                 if (Arrays.equals(original, expected)) {
 
                     System.out.println(
-                        testNames[i] + ": PASSED"
+                            testNames[i] + ": PASSED"
                     );
 
                     passed++;
@@ -63,15 +63,15 @@ public class TestValidation {
                 } else {
 
                     System.out.println(
-                        testNames[i] + ": FAILED"
+                            testNames[i] + ": FAILED"
                     );
 
                     System.out.println(
-                        "Expected: " + Arrays.toString(expected)
+                            "Expected: " + Arrays.toString(expected)
                     );
 
                     System.out.println(
-                        "Actual: " + Arrays.toString(original)
+                            "Actual: " + Arrays.toString(original)
                     );
 
                     failed++;
@@ -83,6 +83,7 @@ public class TestValidation {
             System.out.println("Failed: " + failed);
         }
     }
+
     public static int[] generateRandomArray(int size) {
 
         int[] array = new int[size];
@@ -94,3 +95,4 @@ public class TestValidation {
 
         return array;
     }
+}
